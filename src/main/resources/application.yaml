@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/sistema_bancario
+    username: root
+    password: 638425
+
+  jpa:
+    hibernate:
+      ddl-auto: update
