@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -28,6 +29,27 @@ public class ContaServiceTest {
 
     @InjectMocks
     ContaService contaService;
+
+
+
+    @Test
+    public void deveBuscarUmaContaPeloId() {
+        Conta conta = new Conta();
+        Long id = 1L;
+        conta.setId(1L);
+        when(contaRepository.findById(id)).thenReturn(Optional.of(conta));
+        contaService.buscarPorId(id);
+        assertEquals(conta, contaService.buscarPorId(id));
+    }
+
+
+    @Test
+    @DisplayName("Id nao foi encontrado!!")
+    public void develancarUmaExcecaoSeIdNaoExistir() {
+        Long id = 33L;
+        when(contaRepository.findById(id)).thenReturn(Optional.empty());
+        assertThrows(RecursoNaoEncontradoException.class, () -> contaService.buscarPorId(id));
+    }
 
     @Test
     public void develancarExcecaoQuandoContaNaoExistir(){
@@ -84,4 +106,6 @@ public class ContaServiceTest {
             contaService.criarConta(conta);
         });
     }
+
+
 }

@@ -31,6 +31,11 @@ public class ContaController {
         return contaService.buscarTodas();
     }
 
+    @GetMapping("/{id}")
+    public Conta buscarPorId(@PathVariable Long id) {
+        return contaService.buscarPorId(id);
+    }
+
     @PostMapping
     public Conta criarConta(@RequestBody Conta conta) {
         return contaService.criarConta(conta);
